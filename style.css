@@ -1,0 +1,126 @@
+@font-face {
+    font-family: "Poynter";
+    src: url("src/PoynterOSDispCond-Semibold.ttf");
+}
+* {
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box; 
+}
+:root {
+    --mainfont: "Poynter";
+    --maincolor: #353535;
+    --CTAcolor: #711527;
+}
+h1 {
+    font-size: 7vw;
+    font-weight: 100;
+}
+
+body {
+    font-family: var(--mainfont);
+}
+
+.hero {
+    margin-top: -2px;
+    background-color: var(--maincolor);
+}
+.rectbox {
+    display: grid;
+    grid-template-columns: 100px 1fr 150px;
+}
+.rect {
+    height: 6vh;
+    width: 50vw;
+    background-color: white;
+}
+.hero > .walter {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.news {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+header {
+    width: 100%;
+    position:fixed;
+}
+.line {
+    height: 1px;
+    width: 100%;
+    background-color: white;
+    
+    position: relative;
+    transform: translate(0, 5vh);
+    z-index: 1;
+
+}
+#blurredtext {
+    filter: blur(2px);
+    opacity: 40%;
+    z-index: 0;
+    position: absolute;
+    scale: 40%;
+    right: 52%;
+    top: 0%;
+
+}
+#walter {
+    z-index: 4;
+}
+/*
+.art-1, .art-2, .art-3, .art-4 {
+    scale: 30%;
+    grid-template-rows:    repeat(2, 100px);
+    grid-template-columns: repeat(2, 1fr);
+    z-index: 1000;
+}
+
+.art-1{
+    top: 20%;
+    left: 5%;
+    position: absolute;
+    width: 35%;
+    
+}
+.art-2{
+    bottom: 20%;
+    left: 5%;
+    position: absolute;
+    width: 30%;
+}
+.art-3{
+    top: 20%;
+    right: 5%;
+    position: absolute;
+    width: 28%;
+}
+.art-4{
+    bottom: 20%;
+    right: 5%;
+    position: absolute;
+    width: 35%;
+}
+*/
+.title {
+    display:flex;
+    justify-content: center;
+    width: 100 vw;
+    border-bottom-style: double;
+}
+.title p {
+    align-self: center;
+    font-weight: 100;
+}
+
+
