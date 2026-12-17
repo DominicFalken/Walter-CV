@@ -4,7 +4,7 @@
 }
 @font-face {
     font-family: "Helvetica";
-    src: url("/Users/dominicfalkenskold/Downloads/TEKNIK/programmering/webb/Walter CV/src/Helvetica.ttc");
+    src: url("/src/Helvetica.woff2");
 }
 * {
     margin: 0;
@@ -14,10 +14,11 @@
     --mainfont: "Poynter";
     --maincolor: #353535;
     --lighter: #5d5d5d;
-    --CTAcolor: #711527;
-    --brighterCTAcolor: #a01c39;
-    --secfont: "Helvetica"
+    --CTAcolor: #5E1F2C;
+    --brighterCTAcolor: #802b3c;
+    --secfont: "Gothic A1", sans-serif;
 }
+
 body {
     font-family: var(--mainfont);
 }
@@ -25,15 +26,40 @@ body {
     display: grid;
     grid-template-rows: 4px 5dvh 4px 10dvh 15dvh 10dvh 10dvh 7dvh 30dvh;
     grid-template-columns: 20px 2.5fr 1fr 1fr 0.6fr 5px 0.75fr 20px;
+    overflow: hidden;
+    grid-auto-rows: minmax(0, 1fr);
 }
 
+/*SECTION ONE
+- jag lyssnar på deftones nu, ganska peak
+*/
 .walter {
-    grid-row: 1/8;
-    grid-column: 2/6;
-    background-color: url("walterwhite.png");  
-    background-position: center;
-    
+    grid-row: 1 / 10;
+    grid-column: 2 / 8;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    min-height: 0;
 }
+.walter > img {
+    position: absolute;     
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;     
+    object-position: bottom;  
+}
+.bg {
+    grid-row: 1/10;
+    grid-column: 1/9;
+    background-color: var(--maincolor);
+    max-height: 90dvh;
+    overflow: hidden;
+}
+
+/* KNAPPAR / NAV */
 .nav {
     grid-row: 3;
     grid-column: 1/9;
@@ -42,24 +68,43 @@ body {
 }
 .about {
     border: var(--lighter) solid 1px;
-
     grid-row: 2;
     grid-column: 5;
     border-radius: 5px;
+    transition: 0.3s;
 }
-.bg {
-    grid-row: 1/10;
-    grid-column: 1/9;
-    background-color: var(--maincolor);
+.about > p {
+    font-family: var(--secfont);
+    font-weight: bold;
+    color: lightgrey;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2dvh;
+    transition: 0.3s;
 }
-.about_and_CTA {
+.about:hover {
+    border-color: lightgrey;
+}
+.about>p:hover {
+    color: white;
+}
+.walter_logo {
+    grid-row: 2/4;
+    grid-column: 2/4;
+    overflow: hidden;
+}
+.hire_button {
     border: var(--brighterCTAcolor) solid 1px;
     background-color: var(--CTAcolor);
     grid-row: 2;
     grid-column: 7;
     border-radius: 5px;
+    transition: 0.3s;
 }
-.about_and_CTA > p {
+.hire_button > p {
     font-family: var(--secfont);
     font-weight: bold;
     color: white;
@@ -68,28 +113,75 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3dvh;
+    font-size: 2.3dvh;
+    transition: 0.3s;
+}
+.hire_button:hover{
+    border-color: lightgrey;
+    background-color: #a11632;
 }
 
-
+/* REVIEWS */
 .review1 {
+    display: grid;
     grid-row: 5;
     grid-column: 2/3;
-    background-color: white;
-    opacity: 50%;
+    opacity: 100%;
 }
-.title {
+.review1 > img {
+    max-width: 33dvw;
+    max-height: 22dvh;
+    justify-self: right;
+    margin-right: 20dvh;
+    filter: blur(1px)
+    opacity(50%);
+}
+
+.main_text {
     background-color: white;
     grid-row: 7;
     grid-column: 1/4;
 }
-.title > p {
+.main_text > p {
     font-size: 9dvh;
-    display: flex;
-    width: 100%;
-    height: 100%;
     color: var(--CTAcolor);
-    align-items: center;
-    justify-content: center;
     white-space: nowrap;
+    margin-left: 2dvw;
+}
+/*Erkennung(tyska) betyder erkänning
+- min erkänning är att jag inte har licenser för
+nån bild eller font som jag använder <3
+MEN, det är okej om man inte tjänar pengar på 
+det och det är för educational purposes (enligt
+*/
+.erkennung {
+    font-family: var(--secfont);
+    position: absolute;
+    color: white;
+    font-weight: 500;
+    opacity: 60%;
+    left: 2%;
+    top: 7%;
+}
+/* 
+NEWSPAPER DELEN, btw, jag gör det här typ kl 3 
+på natten innan det ska lämnas in <3, uppskatta mig
+*/
+.main_newspaper {
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    gap: 30px;
+    white-space: nowrap;
+    border-bottom-style: double;
+}
+.main_newspaper > p {
+    font-size: 2dvh;
+}
+.main_newspaper > h1 {
+    font-size: 10dvh;
+    font-weight: 300;
+}
+.section2 {
+    justify-content: center;
 }
