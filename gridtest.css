@@ -288,3 +288,11 @@ på natten innan det ska lämnas in <3, uppskatta mig
     color: transparent;
     text-decoration: underline;
 }
+.walter > img {
+    will-change: transform;
+}
+.parallax>img {
+    width: 100%;
+    transform: translateY(0);
+    will-change: transform;
+}
