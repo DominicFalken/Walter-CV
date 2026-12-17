@@ -252,6 +252,7 @@ på natten innan det ska lämnas in <3, uppskatta mig
     text-decoration: none;
     color: white;
 }
+
 .n_main_two {
     font-size: 20dvh;
     white-space: nowrap;
@@ -296,4 +297,8 @@ på natten innan det ska lämnas in <3, uppskatta mig
     width: 100%;
     transform: translateY(0);
     will-change: transform;
+}
+.intro_pre {
+    justify-content: center;
+    align-items: center;
 }
