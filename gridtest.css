@@ -172,7 +172,7 @@ body {
     grid-row: 8;
     grid-column: 2;
     color: white;
-    opacity: 50%;
+    opacity: 90%;
 }
 .short_description>p{
     font-weight: 300;
@@ -290,6 +290,7 @@ på natten innan det ska lämnas in <3, uppskatta mig
 }
 .walter > img {
     will-change: transform;
+    scale: 130%;
 }
 .parallax>img {
     width: 100%;
